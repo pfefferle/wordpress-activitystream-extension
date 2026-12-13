@@ -5,7 +5,7 @@
  * Description: An extensions which adds several ActivityStreams (<a href="http://www.activitystrea.ms">activitystrea.ms</a>) Feeds
  * Author: Matthias Pfefferle
  * Author URI: https://notiz.blog
- * Version: 1.3.9
+ * Version: 1.4.0
  * Requires at least: 7.2
  * License: MIT
  * License URI: https://opensource.org/licenses/MIT

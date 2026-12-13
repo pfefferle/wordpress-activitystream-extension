@@ -5,7 +5,7 @@
 - Tags: ActivityStreams, feed, RSS, Atom, JSON-LD
 - Requires at least: 7.2
 - Tested up to: 7.2
-- Stable tag: 1.3.9
+- Stable tag: 1.4.0
 - License: MIT
 - License URI: https://opensource.org/licenses/MIT
 
@@ -14,6 +14,8 @@ ActivityStrea.ms feeds for WordPress (Atom and JSON(-LD))
 ## Description
 
 ActivityStreams ([activitystrea.ms](http://www.activitystrea.ms)) support for your WordPress-blog
+
+This plugin only adds ActivityStreams feeds to your blog. If you want your blog to be part of the Fediverse (Mastodon and others), I recommend to use the [ActivityPub](https://wordpress.org/plugins/activitypub/) plugin instead. ActivityPub is based on ActivityStreams 2.0 and it is what the Fediverse uses today.
 
 ActivityStreams is an open format specification for activity stream protocols, which are used to syndicate activities taken in social web applications and services, similar to those in Facebook's Newsfeed, FriendFeed, the Movable Type Action Streams plugin, etc.
 
@@ -27,6 +29,12 @@ Thats it
 ## Changelog
 
 Project maintined on github at [pfefferle/wordpress-activitystream-extension](https://github.com/pfefferle/wordpress-activitystream-extension/).
+
+### 1.4.0
+
+* use the `wp_feed_namespaces` filter to add the namespace to the Atom feeds
+* requires WordPress 7.2
+* recommend the ActivityPub plugin in the readme
 
 ### 1.3.9
 
