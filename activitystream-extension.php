@@ -46,11 +46,16 @@ class ActivityStreamExtensionPlugin {
 		add_filter( 'websub_supported_feed_types', array( 'ActivityStreamExtensionPlugin', 'supported_feed_types' ) );
 
 		// extend core feeds with AS1
-		add_action( 'atom_ns', array( 'ActivityStreamExtensionPlugin', 'add_atom_activity_namespace' ) );
+		if ( function_exists( 'wp_get_feed_namespaces' ) ) {
+			add_filter( 'wp_feed_namespaces', array( 'ActivityStreamExtensionPlugin', 'add_feed_namespaces' ), 10, 2 );
+		} else {
+			// WordPress < 7.2
+			add_action( 'atom_ns', array( 'ActivityStreamExtensionPlugin', 'add_atom_activity_namespace' ) );
+			add_action( 'comment_atom_ns', array( 'ActivityStreamExtensionPlugin', 'add_atom_activity_namespace' ) );
+		}
 		add_action( 'atom_entry', array( 'ActivityStreamExtensionPlugin', 'add_atom_activity_object' ) );
 		add_action( 'atom_entry', array( 'ActivityStreamExtensionPlugin', 'add_atom_enclosure' ) );
 		add_action( 'atom_author', array( 'ActivityStreamExtensionPlugin', 'add_atom_activity_author' ) ); // run before output
-		add_action( 'comment_atom_ns', array( 'ActivityStreamExtensionPlugin', 'add_atom_activity_namespace' ) );
 		add_action( 'comment_atom_entry', array( 'ActivityStreamExtensionPlugin', 'add_comment_atom_activity_object' ) );
 
 		// discovery
@@ -188,7 +193,25 @@ class ActivityStreamExtensionPlugin {
 	}
 
 	/**
+	 * Adds the activitystream namespace to the namespaces of the Atom feeds
+	 *
+	 * @param array  $namespaces Array of namespace URIs, keyed by their prefix.
+	 * @param string $type       Type of feed.
+	 *
+	 * @return array The namespaces.
+	 */
+	public static function add_feed_namespaces( $namespaces, $type ) {
+		if ( in_array( $type, array( 'atom', 'atom-comments' ), true ) ) {
+			$namespaces['activity'] = 'http://activitystrea.ms/spec/1.0/';
+		}
+
+		return $namespaces;
+	}
+
+	/**
 	 * Echos the activitystream namespace
+	 *
+	 * Only used on WordPress < 7.2, which has no `wp_feed_namespaces` filter.
 	 */
 	public static function add_atom_activity_namespace() {
 		echo 'xmlns:activity="http://activitystrea.ms/spec/1.0/"' . "\n";
