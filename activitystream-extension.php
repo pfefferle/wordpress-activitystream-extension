@@ -6,6 +6,7 @@
  * Author: Matthias Pfefferle
  * Author URI: https://notiz.blog
  * Version: 1.3.9
+ * Requires at least: 7.2
  * License: MIT
  * License URI: https://opensource.org/licenses/MIT
  * Text Domain: activitystream-extension
@@ -46,13 +47,7 @@ class ActivityStreamExtensionPlugin {
 		add_filter( 'websub_supported_feed_types', array( 'ActivityStreamExtensionPlugin', 'supported_feed_types' ) );
 
 		// extend core feeds with AS1
-		if ( function_exists( 'wp_get_feed_namespaces' ) ) {
-			add_filter( 'wp_feed_namespaces', array( 'ActivityStreamExtensionPlugin', 'add_feed_namespaces' ), 10, 2 );
-		} else {
-			// WordPress < 7.2
-			add_action( 'atom_ns', array( 'ActivityStreamExtensionPlugin', 'add_atom_activity_namespace' ) );
-			add_action( 'comment_atom_ns', array( 'ActivityStreamExtensionPlugin', 'add_atom_activity_namespace' ) );
-		}
+		add_filter( 'wp_feed_namespaces', array( 'ActivityStreamExtensionPlugin', 'add_feed_namespaces' ), 10, 2 );
 		add_action( 'atom_entry', array( 'ActivityStreamExtensionPlugin', 'add_atom_activity_object' ) );
 		add_action( 'atom_entry', array( 'ActivityStreamExtensionPlugin', 'add_atom_enclosure' ) );
 		add_action( 'atom_author', array( 'ActivityStreamExtensionPlugin', 'add_atom_activity_author' ) ); // run before output
@@ -206,15 +201,6 @@ class ActivityStreamExtensionPlugin {
 		}
 
 		return $namespaces;
-	}
-
-	/**
-	 * Echos the activitystream namespace
-	 *
-	 * Only used on WordPress < 7.2, which has no `wp_feed_namespaces` filter.
-	 */
-	public static function add_atom_activity_namespace() {
-		echo 'xmlns:activity="http://activitystrea.ms/spec/1.0/"' . "\n";
 	}
 
 	/**
