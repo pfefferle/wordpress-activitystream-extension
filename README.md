@@ -15,9 +15,22 @@ ActivityStrea.ms feeds for WordPress (Atom and JSON(-LD))
 
 ActivityStreams ([activitystrea.ms](http://www.activitystrea.ms)) support for your WordPress-blog
 
-This plugin only adds ActivityStreams feeds to your blog. If you want your blog to be part of the Fediverse (Mastodon and others), I recommend to use the [ActivityPub](https://wordpress.org/plugins/activitypub/) plugin instead. ActivityPub is based on ActivityStreams 2.0 and it is what the Fediverse uses today.
+ActivityStreams is an open format to describe what people do on the web: someone posts an article, writes a comment or shares a link. This plugin adds that information to your feeds, so that other tools can read more than only a title and a text.
 
-ActivityStreams is an open format specification for activity stream protocols, which are used to syndicate activities taken in social web applications and services, similar to those in Facebook's Newsfeed, FriendFeed, the Movable Type Action Streams plugin, etc.
+### What does the plugin add?
+
+* An ActivityStreams 1.0 feed in JSON (`/feed/as1/`), for posts and for comments
+* An ActivityStreams 2.0 feed in JSON (`/feed/as2/`), for posts and for comments
+* ActivityStreams elements (verb, object type and author) in the Atom feeds of WordPress
+* Links to the feeds in the HTML head of your blog and, if you use them, in the host-meta and WebFinger plugins
+
+### Should I use this plugin or ActivityPub?
+
+This plugin only adds feeds. Others have to fetch them, and nobody can follow your blog, like a post or reply to it.
+
+If you want your blog to be part of the Fediverse (Mastodon and others), I recommend to use the [ActivityPub](https://wordpress.org/plugins/activitypub/) plugin instead. ActivityPub is based on ActivityStreams 2.0 and it is what the Fediverse uses today. With it, people can follow your blog from their own account, and their replies come back as comments.
+
+You can use both plugins at the same time, but most blogs will only need ActivityPub.
 
 ## Installation
 
