@@ -3,7 +3,7 @@
 - Contributors: pfefferle
 - Donate link: https://notiz.blog/donate/
 - Tags: ActivityStreams, feed, RSS, Atom, JSON-LD
-- Requires at least: 4.2
+- Requires at least: 7.2
 - Tested up to: 7.2
 - Stable tag: 1.3.9
 - License: MIT
